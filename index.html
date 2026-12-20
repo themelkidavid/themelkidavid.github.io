@@ -9,7 +9,7 @@ section,footer{border-top:1px solid #ffffff24;padding:7% 7%}section{display:grid
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 article small{max-width:65%} #history div+div{border-left:1px solid #564634;padding-left:24px}h4{font-size:20px;margin:7px 0 26px;font-weight:400;line-height:1.4}h4 b{display:block}</style>
 <nav id="top"><a href="#top">MD<span>.</span></a><a href="#work">Work</a><a href="#history">Career</a><a href="#about">About</a><a href="https://github.com/themelkidavid">GitHub ↗</a><a href="#contact">Contact</a></nav>
-<main><div class="desk"><img class="night" src="night.png" alt=""><button id="lamp" class="hit" role="switch" aria-label="Desk lamp" aria-checked="true" title="Turn lamp off"><span aria-hidden="true">⏻</span></button><button id="monitor" class="hit"><span class="pin">Projects</span></button><button id="journal" class="hit"><span class="pin">Playbook</span></button></div>
+<main><div class="desk"><img class="night" src="night.png" alt=""><button id="lamp" class="hit" role="switch" aria-label="Desk lamp" aria-checked="true" title="Turn lamp off"><span aria-hidden="true">⏻</span></button><button id="mug" class="hit" aria-label="Let’s have coffee" title="Let’s have coffee"><span aria-hidden="true">+</span></button><button id="monitor" class="hit"><span class="pin">Projects</span></button><button id="journal" class="hit"><span class="pin">Playbook</span></button></div>
 <article><div class="row"><a class="avatar" href="#about"><img src="melki.png" alt="About Melki David"></a><small>Head of Technology · Masoom</small></div>
 <h1>Hi, I’m<br>Melki David<span>.</span></h1><p>I help nonprofit teams use AI to check data, turn research into decisions and spend less time writing reports.</p>
 <div class="row"><a href="#work" class="cta">Explore my work ↓</a><a href="#contact" class="link">Get in touch ↗</a></div></article></main>
@@ -73,6 +73,41 @@ button:disabled{opacity:.35;cursor:default}
 <div class="book"></div><div class="controls"><button id="prev">← Prev</button><small id="count" aria-live="polite"></small><button id="next">Next →</button></div></dialog>
 <dialog id="display" aria-label="Project browser"><button class="exit">× Back to desk</button>
 <div class="screen"><small>🔴 🟡 🟢　 melki / projects</small><h2>Selected projects</h2><div class="tabs"></div><div id="preview" aria-live="polite"></div></div></dialog>
+<style>
+#mug{inset:52% 53% 34% 34%;min-height:44px}
+#mug span{position:absolute;left:74%;top:48%;border-radius:50%;background:#120e0ad9;border:1px solid #ffc384;display:grid;place-items:center;width:29px;height:29px;font-size:20px;line-height:1}
+#mug:hover span,#mug:focus-visible span{background:#ffc384;color:#191109}
+#coffee{isolation:isolate}
+.brew{position:absolute;width:min(308vw,440dvh);aspect-ratio:1.5;left:27%;top:58%;background:url(desk.png) center/cover;transform-origin:40.5% 60%;transform:translate(-40.5%,-60%);transition:transform .68s cubic-bezier(.22,.68,.22,1);pointer-events:none}
+#coffee.cool .brew{background-image:url(night.png)}
+.prep .brew{transition:none}.start .brew{transform:translate(-40.5%,-60%) translate(var(--cx),var(--cy)) scale(var(--scale))}
+.brew svg{position:absolute;left:35.6%;width:7.4%;bottom:45.3%;overflow:visible;filter:blur(3px)}
+.brew path{fill:none;stroke:#fffafa;stroke-width:6;stroke-linecap:round;animation:rise 4s infinite ease-in-out;transform-origin:50% 100%}
+.brew path:nth-child(2){animation-delay:-1.4s;stroke-width:9}
+.brew path:last-child{animation-delay:-2.7s}
+@keyframes rise{0%{opacity:0;transform:scale(.55,.2)}32%{opacity:.44}70%{opacity:.18;transform:translate(5px,-14px) scale(1,1)}100%{opacity:0;transform:translate(-12px,-45px) scale(1.25,1.15)}}
+#coffee:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#08070c22 28%,#09090df7 54%);z-index:1;pointer-events:none}
+.invite{position:absolute;z-index:2;left:54%;width:43%;max-height:75dvh;overflow:auto}
+.invite h2{font:normal clamp(42px,6.4vw,110px)/.98 Georgia;letter-spacing:-.055em;margin:24px 0 38px}
+.invite em{color:#ffc384}
+.invite .row{gap:24px}
+#coffee:before,.invite,.brew svg{transition:opacity .35s .32s}
+#coffee.start:before,.start .invite,.start .brew svg{opacity:0;transition:opacity .15s}
+@media(max-width:740px) and (orientation:portrait){
+.brew{width:min(435vw,258dvh);left:50%;top:32%}
+#coffee:before{background:linear-gradient(#09090d12 34%,#09090dfa 52%)}
+.invite{left:5%;width:90%;top:51%;max-height:47dvh;text-align:center}
+.invite h2{font-size:min(13vw,7dvh);margin:13px 0 22px}
+.invite .row{justify-content:center;gap:15px}
+}
+@media(prefers-reduced-motion:reduce){#coffee:before,.invite,.brew svg,.brew{transition:none!important}.brew path{animation:none;opacity:.22}}
+</style>
+<dialog id="coffee" aria-labelledby="coffee-title">
+<button class="exit">× Back to desk</button>
+<div class="brew" aria-hidden="true"><svg viewBox="0 0 100 134"><path d="M31 132 Q44 105 24 84 T32 29"/><path d="M50 131 C22 90 83 80 54 45 Q37 23 58 5"/><path d="M68 132 Q90 103 66 78 T77 33"/></svg></div>
+<div class="invite"><small>Melki David · Get in touch</small><h2 id="coffee-title">Let’s have<br><em>coffee.</em></h2>
+<div class="row"><a class="cta" href="mailto:themelkidavid@gmail.com">themelkidavid@gmail.com ↗</a><a class="link" href="https://www.linkedin.com/in/melkidavid/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="link" href="https://github.com/themelkidavid" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+</dialog>
 <script>
 const $=s=>document.querySelector(s), desk=$('.desk'),reader=$('#reader'),display=$('#display')
 const notes=[
@@ -126,7 +161,19 @@ lamp.onclick=()=>{
 }
 $('#monitor').onclick=e=>launch(display,e.currentTarget)
 $('#journal').onclick=e=>launch(reader,e.currentTarget)
-for(let d of [reader,display]){
+const coffee=$('#coffee')
+$('#mug').onclick=()=>{
+ const r=desk.getBoundingClientRect()
+ coffee.className='start prep'+(lamp.getAttribute('aria-checked')==='false'?' cool':'')
+ coffee.showModal()
+ const scene=$('.brew'), style=getComputedStyle(scene)
+ coffee.style.setProperty('--cx',r.left+r.width*.405-parseFloat(style.left)+'px')
+ coffee.style.setProperty('--cy',r.top+r.height*.60-parseFloat(style.top)+'px')
+ coffee.style.setProperty('--scale',r.width/scene.offsetWidth)
+ scene.getBoundingClientRect()
+ coffee.classList.remove('prep','start')
+}
+for(let d of [reader,display,coffee]){
 function close(){
 if(closing)return;closing=true;clearTimeout(timer)
 if(d===reader)turn(0)
