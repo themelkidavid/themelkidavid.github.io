@@ -9,7 +9,7 @@ section,footer{border-top:1px solid #ffffff24;padding:7% 7%}section{display:grid
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 article small{max-width:65%} #history div+div{border-left:1px solid #564634;padding-left:24px}h4{font-size:20px;margin:7px 0 26px;font-weight:400;line-height:1.4}h4 b{display:block}</style>
 <nav id="top"><a href="#top">MD<span>.</span></a><a href="#work">Work</a><a href="#history">Career</a><a href="#about">About</a><a href="https://github.com/themelkidavid">GitHub ↗</a><a href="#contact">Contact</a></nav>
-<main><div class="desk"><img class="night" src="night.png" alt=""><button id="lamp" class="hit" role="switch" aria-label="Desk lamp" aria-checked="true" title="Turn lamp off"><span aria-hidden="true">⏻</span></button><button id="mug" class="hit" aria-label="Let’s have coffee" title="Let’s have coffee"><span aria-hidden="true">+</span></button><button id="monitor" class="hit"><span class="pin">Projects</span></button><button id="journal" class="hit"><span class="pin">Playbook</span></button></div>
+<main><div class="desk"><img class="night" src="night.png" alt=""><button id="lamp" class="hit" role="switch" aria-label="Desk lamp" aria-checked="true" title="Turn lamp off"><span aria-hidden="true">⏻</span></button><button id="books" class="hit" aria-label="Work history" title="Open work history"><span class="pin">Career</span></button><button id="mug" class="hit" aria-label="Let’s have coffee" title="Let’s have coffee"><span aria-hidden="true">+</span></button><button id="monitor" class="hit"><span class="pin">Projects</span></button><button id="journal" class="hit"><span class="pin">Playbook</span></button></div>
 <article><div class="row"><a class="avatar" href="#about"><img src="melki.png" alt="About Melki David"></a><small>Head of Technology · Masoom</small></div>
 <h1>Hi, I’m<br>Melki David<span>.</span></h1><p>I help nonprofit teams use AI to check data, turn research into decisions and spend less time writing reports.</p>
 <div class="row"><a href="#work" class="cta">Explore my work ↓</a><a href="#contact" class="link">Get in touch ↗</a></div></article></main>
@@ -70,10 +70,21 @@ button:disabled{opacity:.35;cursor:default}
 @media(prefers-reduced-motion:reduce){*,.desk:has(#lamp[aria-checked=false]) .night{transition:none!important}.desk.zoom{transform:none}}
 </style>
 <dialog id="reader" aria-label="Masoom notebook"><button class="exit">× Back to desk</button>
-<div class="book"></div><div class="controls"><button id="prev">← Prev</button><small id="count" aria-live="polite"></small><button id="next">Next →</button></div></dialog>
+<select id="chapters" aria-label="Jump to role" hidden></select><div class="book"></div><div class="controls"><button id="prev">← Prev</button><small id="count" aria-live="polite"></small><button id="next">Next →</button></div></dialog>
 <dialog id="display" aria-label="Project browser"><button class="exit">× Back to desk</button>
 <div class="screen"><small>🔴 🟡 🟢　 melki / projects</small><h2>Selected projects</h2><div class="tabs"></div><div id="preview" aria-live="polite"></div></div></dialog>
 <style>
+#books{inset:38% 58% 46% 32%;padding:0;min-height:40px}
+#books .pin{padding:6px 9px;font-size:12px;position:absolute;left:50%;top:50%;translate:-50% -50%}
+#books .pin:before{margin-right:4px}
+#reader.career .cover{background:linear-gradient(90deg,#061820,#1b4652 4%,#081c22 6%,#18404d 11%,#09232e)}
+#reader.career.start .book{transform:translate(var(--bx),var(--by)) scale(.15) rotateY(-65deg) translateX(-25%)}
+.career .face:not(.cover){padding:9%;font-size:clamp(16px,2.25vh,21px)}
+.career .face h2{font-size:clamp(25px,4.25vh,44px);margin:16px 0}
+.career .face b{display:block;color:#17505a;margin-bottom:1em}
+.career .back strong{color:#17505a}
+#chapters{position:absolute;top:3%;left:5%;max-width:43vw;border:1px solid #ffffff40;border-radius:22px;padding:11px;background:#17171e;color:#fff;font:14px Arial;z-index:11}
+@media(max-width:700px){#books .pin{font-size:10px;padding:4px 6px}#books .pin:before{font-size:12px}#reader.career.start .book{transform:translate(var(--bx),var(--by)) scale(.12) rotateY(-65deg)}}
 #mug{inset:52% 53% 34% 34%;min-height:44px}
 #mug span{position:absolute;left:74%;top:48%;border-radius:50%;background:#120e0ad9;border:1px solid #ffc384;display:grid;place-items:center;width:29px;height:29px;font-size:20px;line-height:1}
 #mug:hover span,#mug:focus-visible span{background:#ffc384;color:#191109}
@@ -115,21 +126,53 @@ const notes=[
 ['Meeting notes','Who agreed to what?','The programme lead agreed to share a timetable by Friday. A parent meeting came up too, but nobody agreed to a date. Ask AI to separate confirmed actions from open questions. The chair checks the list.'],
 ['Learning','How do eight teams get started?','Masoom selected 18 AI Champions and made 25 tutorials in English, Hindi and Marathi. Start with one task, review the draft together and record what needed correcting.'],
 ['Review','Is it worth repeating?','After a week, compare staff time and quality with the original process. Fix errors and test again. Pause if the team cannot verify the result or has privacy concerns.']]
-const leaves=notes.map(([label,title,copy],i)=>{
-let el=document.createElement('div');el.className='leaf'
-el.innerHTML=(i?content(i-1):'<div class="face cover">M D<h2>Field notes</h2>Masoom · 2026</div>')+'<div class="face back"><strong>0'+(i+1)+'</strong>'+label+'</div>'
-$('.book').append(el);return el})
-function content(i){return '<div class="face"><small>Masoom / '+notes[i][0]+'</small><h2>'+notes[i][1]+'</h2>'+notes[i][2]+'<a href="playbook.pdf" target="_blank">Full playbook ↗</a></div>'}
-$('.book').insertAdjacentHTML('afterbegin','<div class="leaf">'+content(3)+'</div>')
-let page=0, timer,closing=false
+const experience=[
+'Mumbai · On-site|I lead technology strategy and management information systems across Masoom’s four education programmes.',
+'Chennai · Remote|I advise the Indian Network for People Living with HIV/AIDS (INP+) on AI strategy.',
+'Chennai · Full-time|',
+'Hybrid · Full-time|I coordinated HR and administration, research partnerships and national and state consultations for INP+.',
+'Chennai · Hybrid|I managed player rosters, scheduled practice matches and coordinated tournament entries and sponsorships.',
+'Herndon, Virginia · Remote|I combined HR operations and digital marketing with IT administration, from managing access to recovering data.',
+'Issaquah, Washington · Full-time|I worked in recruitment and HR at an IT services firm specialising in data governance and business intelligence.',
+'Chennai · Full-time|I worked on operational research, wrote standard operating procedures and trained staff.',
+'Greater Chennai Area|I worked in corporate social responsibility at a national nonprofit focused on social welfare.',
+'Nadiad, Gujarat|I worked in public relations and promotion for a hospital specialising in cardiovascular care.',
+'Mogappair, Chennai|I helped implement and evaluate projects, documented results and prepared newsletters and teaching materials.'
+]
+const jobs=Array.from(document.querySelectorAll('#history h4'),(h,i)=>{
+ const [location,summary]=experience[i].split('|')
+ return {company:h.querySelector('b').textContent,role:h.lastChild.textContent,dates:h.previousElementSibling.textContent,location,summary}
+})
+const chapters=$('#chapters')
+jobs.forEach((j,i)=>chapters.add(new Option((i+1)+' · '+j.company+' — '+j.role,i+1)))
+chapters.onchange=()=>{clearTimeout(timer);turn(+chapters.value)}
+let page=0,timer,closing=false,leaves=[]
+function buildBook(career){
+ const book=$('.book')
+ book.replaceChildren()
+ reader.classList.toggle('career',career)
+ reader.setAttribute('aria-label',career?'Work history':'Masoom notebook')
+ chapters.hidden=!career
+ const pages=career?jobs.map(j=>[j.company,'<small>'+j.dates+'</small><h2>'+j.role+'</h2><b>'+j.company+'<br>'+j.location+'</b>'+j.summary+'<a href="https://www.linkedin.com/in/melkidavid/details/experience/" target="_blank" rel="noopener">LinkedIn experience ↗</a>']):
+ notes.map(([label,title,copy])=>[label,'<small>Masoom / '+label+'</small><h2>'+title+'</h2>'+copy+'<a href="playbook.pdf" target="_blank">Full playbook ↗</a>'])
+ const cover=career?'Melki David<h2>Work history</h2>2013 – Present':'M D<h2>Field notes</h2>Masoom · 2026'
+ function front(i){return '<div class="face" data-page="'+i+'">'+pages[i-1][1]+'</div>'}
+ book.innerHTML='<div class="leaf">'+front(pages.length)+'</div>'
+ leaves=pages.map(([label],i)=>{
+ const el=document.createElement('div');el.className='leaf'
+ el.innerHTML=(i?front(i):'<div class="face cover">'+cover+'</div>')+'<div class="face back"><strong>'+String(i+1).padStart(2,'0')+'</strong>'+label+'</div>'
+ book.append(el);return el})
+ turn(0)
+}
 function turn(n){
-page=Math.max(0,Math.min(4,n));reader.classList.toggle('open',!!page)
-leaves.forEach((l,i)=>{let flipped=i<page;l.classList.toggle('turned',flipped);l.style.zIndex=flipped?i+1:10-i;l.querySelector('.back').setAttribute('aria-hidden',i!==page-1)})
-document.querySelectorAll('.face:not(.back)').forEach(f=>f.inert=!!f.querySelector('a')&&!f.innerText.includes(notes[page-1]?.[1]))
-$('#count').textContent=page+' / 4';$('#prev').disabled=page<=1;$('#next').disabled=page>=4
+ page=Math.max(0,Math.min(leaves.length,n));reader.classList.toggle('open',!!page)
+ leaves.forEach((l,i)=>{let flipped=i<page;l.classList.toggle('turned',flipped);l.style.zIndex=flipped?i+1:2*leaves.length-i;l.querySelector('.back').setAttribute('aria-hidden',i!==page-1)})
+ reader.querySelectorAll('[data-page]').forEach(f=>{f.inert=+f.dataset.page!==page;if(!f.inert)f.scrollTop=0})
+ chapters.value=String(page||1)
+ $('#count').textContent=page+' / '+leaves.length;$('#prev').disabled=page<=1;$('#next').disabled=!page||page>=leaves.length
 }
 $('#next').onclick=()=>turn(page+1);$('#prev').onclick=()=>turn(page-1)
-reader.onkeydown=e=>{if(e.key==='ArrowRight')turn(page+1);if(e.key==='ArrowLeft'&&page>1)turn(page-1)}
+reader.onkeydown=e=>{if(e.target===chapters||!page)return;if(e.key==='ArrowRight')turn(page+1);if(e.key==='ArrowLeft'&&page>1)turn(page-1)}
 let x
 reader.ontouchstart=e=>x=e.touches[0].clientX
 reader.ontouchend=e=>{let d=x-e.changedTouches[0].clientX;if(Math.abs(d)>55)turn(Math.max(1,page+Math.sign(d)))}
@@ -144,7 +187,7 @@ Array.from($('.tabs').children).forEach((b,j)=>b.setAttribute('aria-pressed',j==
 const delay=n=>matchMedia('(prefers-reduced-motion: reduce)').matches?0:n
 function launch(d,hit){
 let r=hit.getBoundingClientRect(),dx=innerWidth/2-r.x-r.width/2,dy=innerHeight/2-r.y-r.height/2
-d.className='start';d.showModal();d.querySelectorAll('.face').forEach(f=>f.scrollTop=0);d.offsetWidth
+d.className='start';if(d===reader){buildBook(hit.id==='books');d.style.setProperty('--bx',-dx+'px');d.style.setProperty('--by',-dy+'px')}d.showModal();d.querySelectorAll('.face').forEach(f=>f.scrollTop=0);d.offsetWidth
 if(d===reader){
 turn(0);d.style.setProperty('--bx',-dx+'px');d.style.setProperty('--by',-dy+'px');d.classList.remove('start')
 timer=setTimeout(()=>turn(1),delay(620))
@@ -160,6 +203,7 @@ lamp.onclick=()=>{
  lamp.title=on?'Turn lamp off':'Turn lamp on'
 }
 $('#monitor').onclick=e=>launch(display,e.currentTarget)
+$('#books').onclick=e=>launch(reader,e.currentTarget)
 $('#journal').onclick=e=>launch(reader,e.currentTarget)
 const coffee=$('#coffee')
 $('#mug').onclick=()=>{
