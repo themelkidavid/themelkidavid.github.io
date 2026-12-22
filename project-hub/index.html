@@ -10,12 +10,12 @@ i{display:inline-block;transform:rotate(45deg);font-style:normal}.motion b:befor
 <div class="row" id="projects"><h2>Selected work<sup></sup></h2><div id="filters"></div></div><div id="grid"></div></main>
 <footer>© Melki David<nav><a href="https://www.linkedin.com/in/melkidavid/">LinkedIn <i>↑</i></a><a href="https://github.com/themelkidavid">GitHub <i>↑</i></a><a href="#">Back to top ↑</a></nav></footer>
 <script>
-const projects=[['Masoom','masoom-website','Website'],['INP+ Impact Hub','inp-impact-hub','Hub'],['Mary Coffee','mary-coffee','Website'],['OpenSocial AI','opensocial-ai','Tool'],['Melki David','md','Website']]
+const projects=[['Masoom','masoom-website','Website'],['INP+ Impact Hub','inp-impact-hub','Hub'],['Guruprakash Sekar','guru','Website'],['Nandini Ravikrishnan','nandini','Website'],['Mary Coffee','mary-coffee','Website'],['OpenSocial AI','opensocial-ai','Tool'],['Melki David','md','Website']]
 function show(category){
  const items=projects.filter(p=>category==='All'||category===p[2]+'s')
  document.querySelector('sup').textContent='(0'+items.length+')'
  document.querySelector('#grid').innerHTML=items.map(([name,id,type])=>{
- const repo='https://github.com/themelkidavid/'+(id==='md'?'themelkidavid.github.io':id)
+ const repo='https://github.com/themelkidavid/'+(id==='md'?'themelkidavid.github.io':['guru','nandini'].includes(id)?'themelkidavid.github.io/tree/main/'+id:id)
  const url=type==='Tool'?repo:'https://themelkidavid.github.io/'+(id==='md'?'':id+'/')
  return `<article><a class="cover" href="${url}" aria-label="Open ${name}">${type==='Tool'?'<span class="poster">OpenSocial AI</span>':'<img alt="" src="'+id+'.jpg">'}</a><div><a href="${url}">${name} <i>↑</i></a><small><a href="${repo}">GitHub <i>↑</i></a></small></div><small>${type}</small></article>`
  }).join('')
