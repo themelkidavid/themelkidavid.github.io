@@ -41,14 +41,14 @@ footer{margin-top:0;border:0}
 </nav></div></main>
 <footer>© Melki David<nav><a href="https://github.com/themelkidavid">GitHub <i>↑</i></a><a href="#">Back to top ↑</a></nav></footer>
 <script>
-const projects=[['Masoom','masoom-website','Website'],['INP+ Impact Hub','inp-impact-hub','Hub'],['WINGS Leaders Conclave 2026','wings','Hub','https://wings-leaders-conclave-2026.themelkidavid.chatgpt.site/'],['Grassroots AI Workshop Hub','grassroots','Hub','https://people-for-good-melki-grassroots-ai-impact-lab.santhosh-6784.chatgpt.site/'],['Guruprakash Sekar','guru','Portfolio'],['Nandini Ravikrishnan','nandini','Portfolio'],['Mary Coffee','mary-coffee','Website'],['Masoom Attendance Dashboard','attendance','Tool','https://masoom-ai-lab-attendance.streamlit.app/'],['OpenSocial AI','opensocial-ai','Tool'],['Melki David','md','Portfolio']]
+const projects=[['Masoom','masoom-website','Website'],['INP+ Impact Hub','inp-impact-hub',['Hub','Tool']],['WINGS Leaders Conclave 2026','wings','Hub','https://wings-leaders-conclave-2026.themelkidavid.chatgpt.site/'],['Grassroots AI Workshop Hub','grassroots','Hub','https://people-for-good-melki-grassroots-ai-impact-lab.santhosh-6784.chatgpt.site/'],['Guruprakash Sekar','guru','Portfolio'],['Nandini Ravikrishnan','nandini','Portfolio'],['Mary Coffee','mary-coffee','Website'],['Masoom Attendance Dashboard','attendance','Tool','https://masoom-ai-lab-attendance.streamlit.app/'],['OpenSocial AI','opensocial-ai','Tool'],['Melki David','md','Portfolio']]
 function show(category){
- const items=projects.filter(p=>category==='All'||category===(p[2]==='Portfolio'?'Portfolio':p[2]+'s'))
+ const items=projects.filter(p=>category==='All'||[p[2]].flat().some(tag=>category===(tag==='Portfolio'?tag:tag+'s')))
  document.querySelector('sup').textContent='('+String(items.length).padStart(2,'0')+')'
  document.querySelector('#grid').innerHTML=items.map(([name,id,type,live])=>{
  const repo='https://github.com/themelkidavid/'+(id==='md'?'themelkidavid.github.io':['guru','nandini'].includes(id)?'themelkidavid.github.io/tree/main/'+id:id)
  const url=live|| (type==='Tool'?repo:'https://themelkidavid.github.io/'+(id==='md'?'':id+'/'))
- return `<article><a class="cover" href="${url}" aria-label="Open ${name}">${id==='opensocial-ai'?'<span class="poster">OpenSocial AI</span>':'<img alt="" src="'+id+(id==='attendance'?'.svg':'.jpg')+'">'}</a><div><a href="${url}">${name} <i>↑</i></a><small><a href="${live||repo}">${live?"Visit":"GitHub"} <i>↑</i></a></small></div><small>${type}</small></article>`
+ return `<article><a class="cover" href="${url}" aria-label="Open ${name}">${id==='opensocial-ai'?'<span class="poster">OpenSocial AI</span>':'<img alt="" src="'+id+(id==='attendance'?'.svg':'.jpg')+'">'}</a><div><a href="${url}">${name} <i>↑</i></a><small><a href="${live||repo}">${live?"Visit":"GitHub"} <i>↑</i></a></small></div><small>${[type].flat().join(' · ')}</small></article>`
  }).join('')
  document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===category))
 }
