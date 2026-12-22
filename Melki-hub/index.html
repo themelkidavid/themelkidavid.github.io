@@ -21,12 +21,25 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 i{display:inline-block;transform:rotate(45deg);font-style:normal}.motion b:before{content:"";width:5px;height:10px;border-inline:2px solid}.motion.play b:before{width:0;height:0;border:6px solid transparent;border-left:9px solid;margin-left:8px}@media(max-width:760px){.art{margin-top:6px}}#filters{flex-wrap:wrap}.row{flex-wrap:wrap;gap:18px}
 @media(max-width:480px){#filters button{padding:9px 8px;font-size:12px}#filters{gap:4px}article div{font-size:20px}}
+#connect{margin-top:72px;padding:56px 0;border-block:1px solid #333;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+#connect nav{gap:12px;flex-wrap:wrap}
+#connect .pill{gap:10px;font-size:16px;padding:14px 20px}
+#connect svg{width:21px;height:21px}
+footer{margin-top:0;border:0}
+@media(max-width:480px){#connect{padding:36px 0}#connect .pill{font-size:14px;padding:12px;gap:6px}}
 </style>
-<header><a class="brand" href="./"><svg viewBox="0 0 50 32" fill="#ff302f"><path d="M0 30 11 2h10L10 30zm14 0L25 2h10L24 30zm14 0L39 2q18 28-11 28"/></svg>Melki David</a><nav><a href="#projects">Projects</a><a href="https://github.com/themelkidavid">GitHub <i>↑</i></a></nav><a class="pill" href="mailto:themelkidavid@gmail.com">Get in touch <span class="arrow"><i>↑</i></span></a></header>
+<header><a class="brand" href="./"><svg viewBox="0 0 50 32" fill="#ff302f"><path d="M0 30 11 2h10L10 30zm14 0L25 2h10L24 30zm14 0L39 2q18 28-11 28"/></svg>Melki David</a><nav><a href="#projects">Projects</a><a href="https://github.com/themelkidavid">GitHub <i>↑</i></a></nav><a class="pill" href="#connect">Get in touch <span class="arrow"><i>↑</i></span></a></header>
 <main><section><div class="intro"><h1>Project<br>Hub<em>.</em></h1><p>A collection of websites, hubs, and tools I’ve built and shared on GitHub.</p><a class="pill primary" href="#projects">Explore projects <span class="arrow">↓</span></a></div>
 <div class="art"><canvas aria-hidden="true"></canvas></div><button class="motion"><span></span><b></b></button></section>
-<div class="row" id="projects"><h2>Selected work<sup></sup></h2><div id="filters"></div></div><div id="grid"></div></main>
-<footer>© Melki David<nav><a href="https://www.linkedin.com/in/melkidavid/">LinkedIn <i>↑</i></a><a href="https://github.com/themelkidavid">GitHub <i>↑</i></a><a href="#">Back to top ↑</a></nav></footer>
+<div class="row" id="projects"><h2>Selected work<sup></sup></h2><div id="filters"></div></div><div id="grid"></div>
+<div id="connect">
+<h2>Connect with me<em>.</em></h2>
+<nav aria-label="Connect with Melki David">
+<a class="pill" href="https://www.linkedin.com/in/melkidavid/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3z"/><path fill="#080808" d="M6 10h2.5v8H6zm4 0h2.4v1.1C14 8.7 18 9 18 13v5h-2.5v-4.5c0-2.4-3-2.4-3 .1V18H10z"/><circle cx="7.25" cy="7" r="1.4" fill="#080808"/></svg>LinkedIn <i>↑</i></a>
+<a class="pill" href="https://www.instagram.com/thekingdavid_official/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r=".6"/></svg>Instagram <i>↑</i></a>
+<a class="pill" href="mailto:themelkidavid@gmail.com">Email <i>↑</i></a>
+</nav></div></main>
+<footer>© Melki David<nav><a href="https://github.com/themelkidavid">GitHub <i>↑</i></a><a href="#">Back to top ↑</a></nav></footer>
 <script>
 const projects=[['Masoom','masoom-website','Website'],['INP+ Impact Hub','inp-impact-hub','Hub'],['WINGS Leaders Conclave 2026','wings','Hub','https://wings-leaders-conclave-2026.themelkidavid.chatgpt.site/'],['Grassroots AI Workshop Hub','grassroots','Hub','https://people-for-good-melki-grassroots-ai-impact-lab.santhosh-6784.chatgpt.site/'],['Guruprakash Sekar','guru','Portfolio'],['Nandini Ravikrishnan','nandini','Portfolio'],['Mary Coffee','mary-coffee','Website'],['Masoom Attendance Dashboard','attendance','Tool','https://masoom-ai-lab-attendance.streamlit.app/'],['OpenSocial AI','opensocial-ai','Tool'],['Melki David','md','Portfolio']]
 function show(category){
